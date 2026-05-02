@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Illness Prediction System</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: 'Inter', sans-serif;
+    }
+
+    body {
+        margin: 0;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .card {
+        width: 420px;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 18px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        text-align: center;
+    }
+
+    h1 {
+        margin-bottom: 5px;
+        font-size: 24px;
+        color: #333;
+    }
+
+    p {
+        margin-top: 0;
+        font-size: 13px;
+        color: #777;
+    }
+
+    select, input {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border-radius: 10px;
+        border: 1px solid #ddd;
+        outline: none;
+        transition: 0.3s;
+        font-size: 14px;
+    }
+
+    select:focus, input:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 6px rgba(102,126,234,0.4);
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 10px;
+        border: none;
+        border-radius: 10px;
+        background: #667eea;
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #5a67d8;
+    }
+
+    .result {
+        margin-top: 20px;
+        padding: 12px;
+        border-radius: 10px;
+        background: #f0f4ff;
+        border-left: 5px solid #667eea;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .footer {
+        margin-top: 15px;
+        font-size: 11px;
+        color: #999;
+    }
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>🩺 Illness Prediction</h1>
+    <p>Enter patient details to predict health status</p>
+
+    <form action="/predict" method="POST">
+
+        <select name="city" required>
+            <option disabled selected>Select City</option>
+            <option>Austin</option>
+            <option>Boston</option>
+            <option>Dallas</option>
+            <option>Los Angeles</option>
+            <option>Mountain View</option>
+            <option>New York City</option>
+            <option>San Diego</option>
+            <option>Washington D.C.</option>
+        </select>
+
+        <select name="gender" required>
+            <option disabled selected>Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+        </select>
+
+        <input type="number" name="age" placeholder="Age" required min="0">
+        <input type="number" name="income" placeholder="Income" required min="0">
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction_text %}
+    <div class="result">
+        Prediction: {{ prediction_text }}
+    </div>
+    {% endif %}
+
+    <div class="footer">
+        Powered by Flask + PyTorch ML Model
+    </div>
+
+</div>
+
+</body>
+</html>
